@@ -85,8 +85,8 @@ host: https://nodelink.gdjkhp.com:443
 pass: youshallnotpass
 api: youtube, spotify, deezer, qobuz
 sources: a lot
-lyrics: youtube, genius, musixmatch, deezer, lrclib, letrasmus, bilibili, yandexmusic, monochrome
-filters: tremolo, vibrato, lowpass, highpass, rotation, karaoke, distortion, channelmix, equalizer, chorus, compressor, echo, phaser, timescale
+lyrics: lrclib, deezer
+filters: equalizer, timescale, tremolo, vibrato, rotation, karaoke, distortion, channel mix, low-pass, high-pass, chorus, compressor, echo, phaser, spatial, reverb, flanger, phonograph, tesseract
 master decryption key: robots.txt
 uptime: not guaranteed :P
 
@@ -97,23 +97,24 @@ maxPlaylistLength: 9999
 enableTrackStreamEndpoint: true
 enableLoadStreamEndpoint: true
 enableHlsEndpoint: true
+refreshToken: TV, AndroidVR_OAUTH
 
-# todo/fixme
-metrics
-direct spotify streaming
-timed lyrics
-translate lyrics
-web dashboard (discord bot)
+# todo
+metrics prometheus (moosic, doopees)
+direct spotify streaming (nodelink)
+timed lyrics (moosic)
+translate lyrics (moosic)
+web dashboard (moosic)
 
 # system specifications
-server: hostinger kvm1 / ubuntu / pterodactyl
+server: hostinger kvm4 / ubuntu / pterodactyl
 cpu: amd epyc 9354p 32-core processor
 vcpu cores: 4
 ram: 16gb
 disk: 200gb nvme
 bandwidth: 16tb
 location: kuala lumpur
-sponsored by: it avenue - go buy your computers on itavenue.gdjkhp.com
+sponsored by: it avenue
 
 the information of research service of audio science laboratory in tokyo.
 gdjkhp / the karakters kompany - all rights reserved. copyright 2026

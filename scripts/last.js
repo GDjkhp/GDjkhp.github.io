@@ -25,17 +25,17 @@ function delay(ms) {
 async function morefm() {
     trackpage++;
 
-    var url = `https://ws.audioscrobbler.com/2.0/?method=user.gettoptracks&user=${trackuser}&period=${trackperiod}&page=${trackpage}&limit=${tracklimit}&api_key=${trackapi}&format=json`;
+    var url = `${tracklink}/2.0/?method=user.gettoptracks&user=${trackuser}&period=${trackperiod}&page=${trackpage}&limit=${tracklimit}&api_key=${trackapi}&format=json`;
     data = await fetch(url).then(res => res.json());
     console.log(data);
     console.log(data.toptracks.track);
 
-    var url = `https://ws.audioscrobbler.com/2.0/?method=user.gettopalbums&user=${trackuser}&period=${trackperiod}&page=${trackpage}&limit=${tracklimit}&api_key=${trackapi}&format=json`;
+    var url = `${tracklink}/2.0/?method=user.gettopalbums&user=${trackuser}&period=${trackperiod}&page=${trackpage}&limit=${tracklimit}&api_key=${trackapi}&format=json`;
     data = await fetch(url).then(res => res.json());
     console.log(data);
     console.log(data.topalbums.album);
 
-    var url = `https://ws.audioscrobbler.com/2.0/?method=user.gettopartists&user=${trackuser}&period=${trackperiod}&page=${trackpage}&limit=${tracklimit}&api_key=${trackapi}&format=json`;
+    var url = `${tracklink}/2.0/?method=user.gettopartists&user=${trackuser}&period=${trackperiod}&page=${trackpage}&limit=${tracklimit}&api_key=${trackapi}&format=json`;
     data = await fetch(url).then(res => res.json());
     console.log(data);
     console.log(data.topartists.artist);
@@ -46,6 +46,7 @@ let tracklimit = 100;
 let trackuser = "GDjkhp";
 let trackperiod = "12month";
 let trackapi = "a564a411fff98ed4362d09de1af9710f";
+let tracklink = "https://lastfm.gdjkhp.com"
 
 async function mainfm() {
     trackpage++; // every +100 click
@@ -56,7 +57,7 @@ async function mainfm() {
         elements[0].parentNode.removeChild(elements[0]);
     }
     for (let indexpage = 1; indexpage < trackpage + 1; indexpage++) {
-        var url = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${trackuser}&period=${trackperiod}&page=${indexpage}&limit=${tracklimit}&api_key=${trackapi}&format=json`;
+        var url = `${tracklink}/2.0/?method=user.getrecenttracks&user=${trackuser}&period=${trackperiod}&page=${indexpage}&limit=${tracklimit}&api_key=${trackapi}&format=json`;
         data = await fetch(url).then(res => res.json());
         // console.log(data);
         // console.log(data.recenttracks.track);

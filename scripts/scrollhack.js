@@ -76,10 +76,16 @@
         };
         const guard = (fn) => (...args) => { if (rendered()) fn(...args); };
 
+        // Where the card sits on the page WITHOUT its current transform. ScrollTrigger's
+        // own "top bottom" / "bottom top" measure the transformed box, and a hidden card is
+        // scaled to 0.8 and rotated, so a very tall card (e.g. the ~10,000px steam stats
+        // SVG) measured ~1000px off and stayed hidden long after you scrolled to it.
+        const pageTop = () => { let y = 0; for (let n = el; n; n = n.offsetParent) y += n.offsetTop; return y; };
+
         st.trigger = ScrollTrigger.create({
             trigger: el,
-            start: "top bottom",
-            end: "bottom top",
+            start: () => pageTop() - window.innerHeight,   // card top meets viewport bottom
+            end:   () => pageTop() + el.offsetHeight,      // card bottom meets viewport top
             onEnter:     guard(() => reveal(-1)),   // scrolling down, card comes in
             onLeave:     guard(() => conceal(1)),   // scrolling down, card goes out the top
             onEnterBack: guard(() => reveal(1)),    // scrolling up, card comes back

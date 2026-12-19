@@ -80,6 +80,5 @@ async function mainfm() {
         });
     }
 	createScrollAnimation('track', 'scrobble');
-	window.addEventListener('resize', createScrollAnimation('track', 'scrobble'));
 }
 mainfm();
